@@ -8,9 +8,14 @@ on:
   # Permite ejecutarlo manualmente desde GitHub para probar
   workflow_dispatch:
 
+# Comparten el token de Spotify: nunca dos a la vez
+concurrency:
+  group: spotify-token
+
 jobs:
   run-pipeline:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write  # Necesario para el git push
  
@@ -27,7 +32,7 @@ jobs:
           python-version: '3.11'
  
       - name: Install dependencies
-        run: pip install spotipy lyricsgenius requests pyserial beautifulsoup4
+        run: pip install -r requirements.txt
  
       - name: Restore Spotify token cache
         # El token se guarda como secret en GitHub para que el runner
@@ -35,27 +40,40 @@ jobs:
         env:
           SPOTIFY_TOKEN_CACHE: ${{ secrets.SPOTIFY_TOKEN_CACHE }}
         run: |
-          if [ -n "$SPOTIFY_TOKEN_CACHE" ]; then
-            echo "$SPOTIFY_TOKEN_CACHE" > .spotify_token_cache
-            echo "✅ Token cache restaurado."
-          else
-            echo "⚠️  SPOTIFY_TOKEN_CACHE no configurado — el pipeline fallará en el módulo 1."
-          fi
- 
-      #
- 
+          printf '%s' "$SPOTIFY_TOKEN_CACHE" > .spotify_token_cache
+
       - name: Run pipeline
         env:
           SPOTIFY_CLIENT_ID:     ${{ secrets.SPOTIFY_CLIENT_ID }}
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
-          GENIUS_ACCESS_TOKEN:   ${{ secrets.GENIUS_ACCESS_TOKEN }}
+          GENIUS_ACCESS_TOKEN:   ${{ secrets.GENIUSAPITOKEN }}
           NTFY_TOPIC:            ${{ secrets.NTFY_TOPIC }}
+          SPOTIFY_REDIRECT_URI:  ${{ secrets.SPOTIFY_REDIRECT_URI }}
+          SPOTIFY_AUTHORIZED_AT: ${{ vars.SPOTIFY_AUTHORIZED_AT }}
         run: python lyric_flipper.py
- 
+
+      - name: Guardar el token si Spotify lo ha renovado
+        if: success() || failure()
+        env:
+          PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
+          REPO: ${{ github.repository }}
+          OLD_TOKEN_CACHE: ${{ secrets.SPOTIFY_TOKEN_CACHE }}
+        run: python guardar_token.py
+
       - name: Commit generated files
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add lyric_of_day.txt stats.json index.html .lyric_state.json
+          git add lyric_of_day.txt stats.json index.html .lyric_state.json mood_log.json
           git diff --cached --quiet || git commit -m "chore: lyric of the day $(date +'%Y-%m-%d') [skip ci]"
+          git pull --rebase --autostash
           git push
+
+      - name: Avisar al móvil si algo ha fallado
+        if: failure()
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          curl -fsS -H "Title: Lyric Flipper ha fallado" -H "Tags: warning" \
+            -d "Ha fallado: ${{ github.workflow }}. Si es por Spotify, ejecuta autorizar_spotify.py." \
+            "https://ntfy.sh/$NTFY_TOPIC" > /dev/null

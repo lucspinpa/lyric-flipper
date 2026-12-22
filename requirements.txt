@@ -1,3 +1,5 @@
 spotipy
 lyricsgenius
 requests
+pyserial
+PyNaCl

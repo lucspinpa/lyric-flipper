@@ -6,9 +6,14 @@ on:
     - cron: '20 20 * * 0'
   workflow_dispatch:
 
+# Comparten el token de Spotify: nunca dos a la vez
+concurrency:
+  group: spotify-token
+
 jobs:
   send-top10:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
@@ -25,8 +30,9 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Restaurar token de Spotify
-        run: |
-          echo '${{ secrets.SPOTIFY_TOKEN_CACHE }}' > .spotify_token_cache
+        env:
+          SPOTIFY_TOKEN_CACHE: ${{ secrets.SPOTIFY_TOKEN_CACHE }}
+        run: printf '%s' "$SPOTIFY_TOKEN_CACHE" > .spotify_token_cache
 
       - name: Enviar top 10 semanal
         env:
@@ -34,51 +40,22 @@ jobs:
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
           SPOTIFY_REDIRECT_URI:  ${{ secrets.SPOTIFY_REDIRECT_URI }}
           NTFY_TOPIC:            ${{ secrets.NTFY_TOPIC }}
+          SPOTIFY_AUTHORIZED_AT: ${{ vars.SPOTIFY_AUTHORIZED_AT }}
         run: python weekly_top10.py
 
-      - name: Actualizar token de Spotify en secrets
-        if: always()
+      - name: Guardar el token si Spotify lo ha renovado
+        if: success() || failure()
         env:
           PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
           REPO: ${{ github.repository }}
+          OLD_TOKEN_CACHE: ${{ secrets.SPOTIFY_TOKEN_CACHE }}
+        run: python guardar_token.py
+
+      - name: Avisar al móvil si algo ha fallado
+        if: failure()
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
-          pip install PyNaCl --quiet
-
-          python3 - <<'EOF'
-          import os, json, base64
-          from pathlib import Path
-          from nacl import encoding, public
-          import urllib.request
-
-          token = os.environ["PAT_TOKEN"]
-          repo  = os.environ["REPO"]
-          cache = Path(".spotify_token_cache").read_text().strip()
-          if not cache:
-              print("Cache vacío, nada que guardar.")
-              exit(0)
-
-          req = urllib.request.Request(
-              f"https://api.github.com/repos/{repo}/actions/secrets/public-key",
-              headers={"Authorization": f"token {token}", "Accept": "application/vnd.github+json"}
-          )
-          with urllib.request.urlopen(req) as r:
-              pk_data = json.loads(r.read())
-
-          pub_key = public.PublicKey(pk_data["key"].encode(), encoding.Base64Encoder())
-          sealed = public.SealedBox(pub_key).encrypt(cache.encode())
-          encrypted = base64.b64encode(sealed).decode()
-
-          body = json.dumps({"encrypted_value": encrypted, "key_id": pk_data["key_id"]}).encode()
-          req2 = urllib.request.Request(
-              f"https://api.github.com/repos/{repo}/actions/secrets/SPOTIFY_TOKEN_CACHE",
-              data=body,
-              method="PUT",
-              headers={
-                  "Authorization": f"token {token}",
-                  "Accept": "application/vnd.github+json",
-                  "Content-Type": "application/json"
-              }
-          )
-          with urllib.request.urlopen(req2) as r:
-              print(f"Token actualizado correctamente (status {r.status})")
-          EOF
+          curl -fsS -H "Title: Lyric Flipper ha fallado" -H "Tags: warning" \
+            -d "Ha fallado: ${{ github.workflow }}. Si es por Spotify, ejecuta autorizar_spotify.py." \
+            "https://ntfy.sh/$NTFY_TOPIC" > /dev/null

@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
 """
 weekly_top10.py
-────────────────────────────────────────────────────────────────
-Cada domingo envía tu top 10 de la semana via ntfy al iPhone.
-────────────────────────────────────────────────────────────────
+Cada domingo envía tu top 10 via ntfy al iPhone.
+
+Spotify no ofrece un top de 7 días: su periodo más corto (short_term)
+cubre aproximadamente las últimas 4 semanas.
 """
 
-import os
 import logging
-import requests
-from spotipy.oauth2 import SpotifyOAuth
-import spotipy
+
+from spotify_auth import expiry_warning, get_client, notify
 
 logging.basicConfig(
     level=logging.INFO,
@@ -19,50 +18,29 @@ logging.basicConfig(
 )
 log = logging.getLogger("weekly_top10")
 
-CONFIG = {
-    "SPOTIFY_CLIENT_ID":     os.getenv("SPOTIFY_CLIENT_ID"),
-    "SPOTIFY_CLIENT_SECRET": os.getenv("SPOTIFY_CLIENT_SECRET"),
-    "SPOTIFY_REDIRECT_URI":  os.getenv("SPOTIFY_REDIRECT_URI"),
-    "NTFY_TOPIC":            os.getenv("NTFY_TOPIC"),
-}
 
 def get_top10():
-    sp = spotipy.Spotify(auth_manager=SpotifyOAuth(
-        client_id=CONFIG["SPOTIFY_CLIENT_ID"],
-        client_secret=CONFIG["SPOTIFY_CLIENT_SECRET"],
-        redirect_uri=CONFIG["SPOTIFY_REDIRECT_URI"],
-        scope="user-top-read",
-        cache_path=".spotify_token_cache",
-        open_browser=False,
-    ))
+    result = get_client().current_user_top_tracks(limit=10, time_range="short_term")
+    return [
+        f"{i}. {item['artists'][0]['name']} — {item['name']}"
+        for i, item in enumerate(result["items"], 1)
+    ]
 
-    result = sp.current_user_top_tracks(limit=10, time_range="short_term")
-    tracks = []
-    for i, item in enumerate(result["items"], 1):
-        tracks.append(f"{i}. {item['artists'][0]['name']} — {item['name']}")
-    return tracks
-
-def send_ntfy(title, body):
-    topic = CONFIG["NTFY_TOPIC"]
-    requests.post(
-        f"https://ntfy.sh/{topic}",
-        data=body.encode("utf-8"),
-        headers={
-            "Title":    title.encode("utf-8"),
-            "Priority": "default",
-            "Tags":     "chart_with_upwards_trend",
-        },
-        timeout=8,
-    )
-    log.info("Notificacion enviada.")
 
 def run():
-    log.info("Obteniendo top 10 semanal...")
+    log.info("Obteniendo top 10...")
     tracks = get_top10()
+    if not tracks:
+        raise RuntimeError("Spotify no ha devuelto ninguna canción.")
     body = "\n".join(tracks)
     log.info("\n%s", body)
-    send_ntfy("Tu top 10 de la semana", body)
-    log.info("Listo.")
+    notify("Tu top 10 de las últimas 4 semanas", body, tags="chart_with_upwards_trend")
+    log.info("Notificación enviada.")
+
+    warning = expiry_warning()
+    if warning:
+        notify("Renueva el acceso a Spotify", warning, tags="warning")
+
 
 if __name__ == "__main__":
     run()

@@ -25,12 +25,6 @@ from datetime import date
 
 # ─── DEPENDENCIAS OPCIONALES ──────────────────────────────────
 try:
-    import spotipy
-    from spotipy.oauth2 import SpotifyOAuth
-except ImportError:
-    spotipy = None
-
-try:
     import lyricsgenius
 except ImportError:
     lyricsgenius = None
@@ -62,6 +56,9 @@ logging.basicConfig(
     datefmt="%H:%M:%S",
 )
 log = logging.getLogger("lyric_flipper")
+
+# Después de load_dotenv(), para que el .env ya esté cargado
+from spotify_auth import expiry_warning, get_client, notify
 
 # ══════════════════════════════════════════════════════════════
 #  SECCIÓN CONFIG — edita estos valores o usa variables de entorno
@@ -102,11 +99,6 @@ CONFIG = {
     "MOOD_HISTORY_DAYS":     int(os.getenv("MOOD_HISTORY_DAYS", "7")),
 }
 
-# Todos los scopes que necesita cualquier llamada a Spotify en este script.
-# IMPORTANTE: van juntos en un único string para que compartan el mismo
-# token cacheado — si cada función pidiera su propio scope por separado,
-# spotipy invalidaría el cache cada vez que cambias de función.
-SPOTIFY_SCOPES = "user-top-read user-read-recently-played"
 # ══════════════════════════════════════════════════════════════
 
 _sp_client = None  # cliente Spotify cacheado a nivel de módulo
@@ -117,32 +109,7 @@ def get_spotify_client():
     if _sp_client is not None:
         return _sp_client
 
-    if spotipy is None:
-        raise SystemExit("❌  Instala 'spotipy':  pip install spotipy")
-
-    cache_path = ".spotify_token_cache"
-
-    # En CI no hay cache local pero sí un refresh_token guardado como Secret.
-    # Lo reconstruimos como cache "caducado" para forzar un refresh silencioso.
-    if not Path(cache_path).exists() and os.getenv("SPOTIFY_REFRESH_TOKEN"):
-        fake_cache = {
-            "access_token": "expired",
-            "token_type": "Bearer",
-            "expires_in": -1,
-            "scope": SPOTIFY_SCOPES,
-            "expires_at": 0,  # ya caducado → spotipy refresca al vuelo
-            "refresh_token": os.getenv("SPOTIFY_REFRESH_TOKEN"),
-        }
-        Path(cache_path).write_text(json.dumps(fake_cache))
-
-    _sp_client = spotipy.Spotify(auth_manager=SpotifyOAuth(
-        client_id=CONFIG["SPOTIFY_CLIENT_ID"],
-        client_secret=CONFIG["SPOTIFY_CLIENT_SECRET"],
-        redirect_uri=CONFIG["SPOTIFY_REDIRECT_URI"],
-        scope=SPOTIFY_SCOPES,
-        cache_path=cache_path,
-        open_browser=(os.getenv("CI") != "true"),  # False en Actions, True en local
-    ))
+    _sp_client = get_client()
     return _sp_client
 
 # ─────────────────────────────────────────────────────────────
@@ -268,7 +235,6 @@ def fetch_lyrics_genius(track: str, artist: str) -> Optional[str]:
             remove_section_headers=True,
             skip_non_songs=True,
             timeout=10,
-            verbose=False,
         )
         song = genius.search_song(track, artist)
         if song and song.lyrics:
@@ -664,8 +630,7 @@ def run_pipeline():
         tracks = list(tracks_short)  # el pipeline usa short_term para elegir canción
         top_tracks_ordered = list(tracks_short)
     except Exception as e:
-        log.error("❌  No se pudo obtener top tracks: %s", e)
-        return  # copia ordenada para la web
+        raise SystemExit(f"❌  No se pudo leer Spotify: {e}")
 
     # ── PASO 2: Obtener letra (con cascada de proveedores) ──────
     lyrics_raw = None
@@ -711,8 +676,7 @@ def run_pipeline():
             log.info("⏭️   Sin letra disponible, probando siguiente pista…")
 
     if not lyrics_raw or not chosen_track:
-        log.error("❌  No se encontró letra para ninguna pista del top.")
-        return
+        raise SystemExit("❌  No se encontró letra para ninguna pista del top.")
 
     # Guardar la canción elegida para no repetirla mañana
     state_file = Path(".lyric_state.json")
@@ -728,8 +692,7 @@ def run_pipeline():
     # ── PASO 3: Limpiar y seleccionar fragmento ─────────────────
     lines = sanitize_lyrics(lyrics_raw)
     if not lines:
-        log.error("❌  La letra quedó vacía tras el saneamiento.")
-        return
+        raise SystemExit("❌  La letra quedó vacía tras el saneamiento.")
 
     chunk = pick_lyric_chunk(lines, CONFIG["LYRIC_CHUNK_SIZE"])
 
@@ -755,12 +718,19 @@ def run_pipeline():
 
     # ── PASO 6: Notificación al iPhone via ntfy ─────────────────
     notif_title = f"♪ {chosen_track['artist']} — {chosen_track['track']}"
-    send_ntfy(notif_title, chunk)
+    sent = send_ntfy(notif_title, chunk)
 
     generate_stats(chunk, chosen_track,
                    tracks_short, tracks_medium, tracks_long,
                    artists_short, artists_medium, artists_long,
                    mood_history)
+
+    if not sent:
+        raise SystemExit("❌  La notificación no se ha enviado.")
+
+    warning = expiry_warning()
+    if warning:
+        notify("Renueva el acceso a Spotify", warning, tags="warning")
 
     log.info("✨  Pipeline completado.")
 
