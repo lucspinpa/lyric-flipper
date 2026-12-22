@@ -26,54 +26,88 @@
   <a href="tracks.html" class="nav-tab">top tracks</a>
   <a href="artists.html" class="nav-tab">top artists</a>
   <a href="tarot.html" class="nav-tab">tarot arcana</a>
+  <!--<a href="pinterest.html" class="nav-tab">pinterest boards</a>-->
 </nav>
 
-<!-- <script src="spiderweb-cursor.js"></script> -->
-<script src="page-swing.js"></script>
-<div id="page-wrapper">
-  <div id="view-lyric" class="view active">
-    <main>
+<div id="view-lyric" class="view active">
+  <main>
 
-      <!-- LYRIC + MASCOTA -->
-      <div class="lyric-pet-container">
+    <!-- LYRIC + MASCOTA -->
+    <div class="lyric-pet-container">
 
-        <div class="lyric-side">
-          <div class="song-meta">
-            <div class="s-artist" id="lyric-artist">
-              <span class="skel" style="width:120px;height:10px;display:inline-block"></span>
-            </div>
-            <div class="s-title" id="lyric-track">
-              <span class="skel" style="width:280px;height:32px;display:inline-block"></span>
-            </div>
+      <div class="lyric-side">
+        <div class="song-meta">
+          <div class="s-artist" id="lyric-artist">
+            <span class="skel" style="width:120px;height:10px;display:inline-block"></span>
           </div>
-          <blockquote id="lyric-chunk">
-            <span class="skel" style="width:100%;height:16px;display:block;margin-bottom:10px"></span>
-            <span class="skel" style="width:85%;height:16px;display:block;margin-bottom:10px"></span>
-            <span class="skel" style="width:90%;height:16px;display:block;margin-bottom:10px"></span>
-            <span class="skel" style="width:75%;height:16px;display:block;margin-bottom:10px"></span>
-            <span class="skel" style="width:80%;height:16px;display:block"></span>
-          </blockquote>
-        </div>
-
-
-        <div id="space-sector">
-          <div id="web-pet" class="pet-idle">
-            <div id="pet-speech" class="pet-bubble"></div>
-            <img src="images/chateau.png" alt="Mascotita" style="width: 80px; height: 80px; object-fit: contain;">
+          <div class="s-title" id="lyric-track">
+            <span class="skel" style="width:280px;height:32px;display:inline-block"></span>
           </div>
         </div>
-
+        <blockquote id="lyric-chunk">
+          <span class="skel" style="width:100%;height:16px;display:block;margin-bottom:10px"></span>
+          <span class="skel" style="width:85%;height:16px;display:block;margin-bottom:10px"></span>
+          <span class="skel" style="width:90%;height:16px;display:block;margin-bottom:10px"></span>
+          <span class="skel" style="width:75%;height:16px;display:block;margin-bottom:10px"></span>
+          <span class="skel" style="width:80%;height:16px;display:block"></span>
+        </blockquote>
       </div>
-      <br>
-      <section class="dashboard-block">
-        <div class="lunar-calendar-title">web radar — mood semanal</div>
-        <div id="web-radar"></div>
-      </section>
-      <script src="radar-chart.js"></script>
-      <div class="sent-badge">enviado sh0p1t & iphone</div>
 
-    </main>
+
+      <div id="space-sector">
+        <div id="web-pet" class="pet-idle">
+          <div id="pet-speech" class="pet-bubble"></div>
+          <img src="images/chateau.png" alt="Mascotita" style="width: 80px; height: 80px; object-fit: contain;">
+        </div>
+      </div>
+
+    </div>
+
+    <div class="sent-badge">enviado sh0p1t & iphone</div>
+
+  </main>
+</div>
+<!-- NOW PLAYING WIDGET (CYBERPUNK REDESIGN) -->
+<div class="now-playing-terminal" hidden>
+  <div class="terminal-scanline"></div>
+  
+  <!-- Album Art (Left) -->
+  <div class="np-album-container">
+    <img id="np-artwork" src="" alt="Album art" class="np-album-art" />
+    <div id="np-status" class="np-status-tag">synced</div>
   </div>
+
+  <!-- Metadata (Center) -->
+  <div class="np-metadata">
+    <div class="np-label">NOW_PLAYING</div>
+    <h3 id="np-track" class="np-track-title">—</h3>
+    <div class="np-artist-row">
+      <span id="np-artist" class="np-artist-name">—</span>
+      <span class="np-pulse-dot"></span>
+    </div>
+    <div class="np-progress-container">
+      <div class="np-progress-bar">
+        <div id="np-progress-fill" class="np-progress-fill"></div>
+      </div>
+      <span id="np-time" class="np-time-display">0:00 / 0:00</span>
+    </div>
+  </div>
+
+  <!-- Controls (Right) -->
+  <div class="np-controls-group">
+    <button id="np-prev" class="np-control-btn np-skip-btn" title="Previous">
+      <span class="control-icon">⏮</span>
+    </button>
+    <button id="np-play" class="np-control-btn np-play-main" title="Play/Pause">
+      <span class="control-icon">▶</span>
+    </button>
+    <button id="np-next" class="np-control-btn np-skip-btn" title="Next">
+      <span class="control-icon">⏭</span>
+    </button>
+  </div>
+
+  <!-- Corner Ornament (Cyberpunk Detail) -->
+  <div class="np-corner-accent"></div>
 </div>
 <!-- MODAL LUNAR -->
 <div id="lunar-modal">
@@ -120,9 +154,10 @@
 
 <footer>
   <a href="https://github.com/lucspinpa/lyric-flipper" target="_blank">github.com/lucspinpa/lyric-flipper</a>
-  <span id="footer-generated"></span>
+  <span><span id="footer-generated"></span> · <a href="http://localhost:8765" title="solo funciona en mi ordenador">privado</a></span>
 </footer>
 
+<script src="luna.js"></script>
 <script>
 // ═══════════════════════════════════════════════════════════════════════════
 // ESTADO GLOBAL
@@ -132,41 +167,15 @@ let BUBBLE_TIMER   = null;
 let FRASES_MASCOTA = [];
 
 const ECLIPSE_DATA = [
-  { date: '2025-03-29', type: 'lunar', name: 'Eclipse Lunar Total' },
-  { date: '2025-09-18', type: 'lunar', name: 'Eclipse Lunar Parcial' },
-  { date: '2026-02-17', type: 'lunar', name: 'Eclipse Lunar Total' },
-  { date: '2026-08-12', type: 'solar', name: 'Eclipse Solar Total' }
+  { date: '2027-02-06', type: 'solar', name: 'Eclipse Solar Anular' },
+  { date: '2027-08-02', type: 'solar', name: 'Eclipse Solar Total (sur de España)' }
 ];
 
 // ═══════════════════════════════════════════════════════════════════════════
 // LUNAR
 // ═══════════════════════════════════════════════════════════════════════════
-function calculateLunarPhase(date) {
-  const ref = new Date(2000, 0, 6);
-  const msDay = 1000 * 60 * 60 * 24;
-  const cycle = 29.53058867;
-  const age = ((date - ref) / msDay) % cycle;
-  const illumination = Math.round((1 - Math.cos((2 * Math.PI * age) / cycle)) / 2 * 100);
-  let phaseName, icon;
-  if      (age < 1.84)  { phaseName = 'Luna Nueva';        icon = '🌑'; }
-  else if (age < 7.38)  { phaseName = 'Cuarto Creciente';  icon = '🌒'; }
-  else if (age < 14.77) { phaseName = 'Luna Llena';         icon = '🌕'; }
-  else if (age < 22.15) { phaseName = 'Cuarto Menguante';  icon = '🌘'; }
-  else                  { phaseName = 'Luna Nueva';        icon = '🌑'; }
-  return { phaseName, icon, illumination, age: Math.round(age) };
-}
-
-function getNextFullMoon(from) {
-  const ref   = new Date(2000, 0, 6);
-  const msDay = 1000 * 60 * 60 * 24;
-  const cycle = 29.53058867;
-  let d = new Date(from);
-  while (true) {
-    const age = ((d - ref) / msDay) % cycle;
-    if (age >= 14 && age <= 15.5) return d;
-    d.setDate(d.getDate() + 1);
-  }
-}
+function calculateLunarPhase(date) { return Luna.phase(date); }
+function getNextFullMoon(from) { return Luna.next(from, 180); }
 
 function generateLunarCalendar(year, month) {
   const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -176,11 +185,13 @@ function generateLunarCalendar(year, month) {
   let html = dayNames.map(d => `<div class="moon-day-header">${d}</div>`).join('');
   for (let i = 0; i < startDay; i++) html += '<div class="moon-day other-month"></div>';
   for (let day = 1; day <= daysInMonth; day++) {
-    const d      = new Date(year, month, day);
+    const d      = new Date(year, month, day, 12);
     const lunar  = calculateLunarPhase(d);
+    const start  = new Date(year, month, day);
+    const isKey  = [0, 180].some(a => Luna.next(start, a)?.toDateString() === d.toDateString());
     let classes  = 'moon-day';
     if (d.toDateString() === today.toDateString()) classes += ' today';
-    if (lunar.phaseName === 'Luna Llena' || lunar.phaseName === 'Luna Nueva') classes += ' full-moon';
+    if (isKey) classes += ' full-moon';
     html += `<div class="${classes}" title="${lunar.phaseName} (${lunar.illumination}%)">${day}</div>`;
   }
   return html;
@@ -189,15 +200,15 @@ function generateLunarCalendar(year, month) {
 function openLunarModal() {
   const today       = new Date();
   const nextFull    = getNextFullMoon(today);
-  const daysLeft    = Math.ceil((nextFull - today) / 86400000);
+  const daysLeft    = Math.round((new Date(nextFull).setHours(0,0,0,0) - new Date(today).setHours(0,0,0,0)) / 86400000);
 
   document.getElementById('modal-current-phase').textContent  = LUNAR_DATA.phaseName;
   document.getElementById('modal-illumination').textContent   = LUNAR_DATA.illumination + '%';
   document.getElementById('modal-lunar-age').textContent      = LUNAR_DATA.age + ' días';
-  document.getElementById('modal-lunar-distance').textContent = '384,400 km';
+  document.getElementById('modal-lunar-distance').textContent = LUNAR_DATA.km.toLocaleString('es-ES') + ' km';
   document.getElementById('next-full-moon-date').textContent  =
     nextFull.toLocaleDateString('es-ES', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-  document.getElementById('next-full-moon-days').textContent  = `Faltan ${daysLeft} días`;
+  document.getElementById('next-full-moon-days').textContent  = daysLeft === 0 ? 'Es hoy' : daysLeft === 1 ? 'Falta 1 día' : `Faltan ${daysLeft} días`;
 
   const upcoming = ECLIPSE_DATA.filter(e => new Date(e.date) >= today).slice(0, 3);
   if (upcoming.length > 0) {
@@ -351,7 +362,7 @@ function updateNowPlayingUI(data) {
 
   // Progress
   const percent = duration_ms ? Math.round((progress_ms / duration_ms) * 100) : 0;
-  document.querySelector('.np-bar::after').style.width = percent + '%';
+  document.getElementById('np-progress-fill').style.width = percent + '%';
 
   const curMin = Math.floor(progress_ms / 60000);
   const curSec = Math.floor((progress_ms % 60000) / 1000).toString().padStart(2, '0');
@@ -363,8 +374,7 @@ function updateNowPlayingUI(data) {
 
 function startNowPlayingPoll() {
   NP_POLL_TIMER = setInterval(async () => {
-    const data = await fetchNowPlaying();
-    updateNowPlayingUI(data);
+    updateNowPlayingUI(await fetchNowPlaying());
   }, 3000); // Cada 3 segundos
 }
 
@@ -384,8 +394,12 @@ document.getElementById('np-next')?.addEventListener('click', async () => {
   await fetch('/api/spotify/next', { method: 'POST' });
 });
 
-// Inicia al cargar
-startNowPlayingPoll();
+// El reproductor necesita app.py: en la web pública no existe y se queda oculto
+fetch('/api/spotify/now-playing').then(res => {
+  if (!res.ok) return;
+  document.querySelector('.now-playing-terminal').hidden = false;
+  startNowPlayingPoll();
+}).catch(() => {});
 </script>
 
 </body>
