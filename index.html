@@ -150,6 +150,37 @@
   </div>
 </div>
 
+<!-- ESTADÍSTICAS (stats-charts.js) -->
+<section id="stats" hidden>
+  <h2 class="st-heading">estadísticas</h2>
+  <div class="st-tiles" id="st-tiles"></div>
+
+  <div class="st-card">
+    <h3>Artistas con más canciones en mi top 10</h3>
+    <div class="st-pills" role="group" aria-label="Periodo">
+      <button class="pill active" data-range="short_term" aria-pressed="true">4 semanas</button>
+      <button class="pill" data-range="medium_term" aria-pressed="false">6 meses</button>
+      <button class="pill" data-range="long_term" aria-pressed="false">12 meses</button>
+    </div>
+    <div id="st-songs"></div>
+  </div>
+
+  <div class="st-card">
+    <h3>Letras del día por artista</h3>
+    <p class="st-sub" id="st-lyrics-sub"></p>
+    <div id="st-lyrics"></div>
+  </div>
+
+  <div class="st-card st-wide">
+    <h3>Quién sube y quién baja</h3>
+    <p class="st-sub">Puesto de mis 10 artistas de ahora en cada periodo</p>
+    <div class="st-legend"><span><i class="up"></i>sube o entra nuevo</span><span><i></i>baja o sigue igual</span></div>
+    <div id="st-ranks"></div>
+    <details class="st-table"><summary>ver como tabla</summary><div id="st-ranks-table"></div></details>
+  </div>
+  <div id="st-tip" role="status"></div>
+</section>
+
 <div id="error-msg">no se pudo cargar stats.json — ¿se ejecutó el pipeline hoy?</div>
 
 <footer>
@@ -158,6 +189,7 @@
 </footer>
 
 <script src="luna.js"></script>
+<script src="stats-charts.js"></script>
 <script>
 // ═══════════════════════════════════════════════════════════════════════════
 // ESTADO GLOBAL
@@ -272,6 +304,8 @@ function closeLunarModal() {
   document.getElementById('lyric-track').textContent  = DATA.lyric.track;
   document.getElementById('lyric-chunk').innerHTML =
     DATA.lyric.chunk.split('\n').map(l => `<span>${esc(l)}</span>`).join('<br>');
+
+  renderStats(DATA);
 
   // Mascota — solo habla al hacer clic
   const pet    = document.getElementById('web-pet');

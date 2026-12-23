@@ -563,8 +563,21 @@ def update_mood_log(mood: dict, max_days: int = 7) -> list[dict]:
 
 
 # ─────────────────────────────────────────────────────────────
-#  MÓDULO 7 — Generar stats.json + index.html para GitHub Pages
+#  MÓDULO 7 — Generar historial.json, stats.json + index.html para GitHub Pages
 # ─────────────────────────────────────────────────────────────
+
+def update_history(chosen_track: dict) -> None:
+    """Apunta la canción de hoy en historial.json (una por día) para las gráficas."""
+    path = Path("historial.json")
+    # Si el archivo está roto, mejor que falle a perder el histórico entero.
+    entries = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    today = date.today().isoformat()
+    entries = [e for e in entries if e["date"] != today]
+    entries.append({"date": today, "artist": chosen_track["artist"], "track": chosen_track["track"]})
+    entries.sort(key=lambda e: e["date"])
+    rows = ",\n".join(json.dumps(e, ensure_ascii=False) for e in entries)
+    path.write_text(f"[\n{rows}\n]\n", encoding="utf-8")
+
 
 def generate_stats(chunk: str, chosen_track: dict,
                    tracks_short: list[dict], tracks_medium: list[dict], tracks_long: list[dict],
@@ -724,6 +737,7 @@ def run_pipeline():
                    tracks_short, tracks_medium, tracks_long,
                    artists_short, artists_medium, artists_long,
                    mood_history)
+    update_history(chosen_track)
 
     if not sent:
         raise SystemExit("❌  La notificación no se ha enviado.")

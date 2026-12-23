@@ -64,7 +64,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add lyric_of_day.txt stats.json index.html .lyric_state.json mood_log.json
+          git add lyric_of_day.txt stats.json historial.json index.html .lyric_state.json mood_log.json
           git diff --cached --quiet || git commit -m "chore: lyric of the day $(date +'%Y-%m-%d') [skip ci]"
           git pull --rebase --autostash
           git push
