@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-24",
+  "generated": "2026-12-25",
   "lyric": {
-    "artist": "Taylor Swift",
-    "track": "Question...?",
-    "album": "Midnights",
-    "chunk": "She was on your mind\nWith some dickhead guy\nThat you saw that night\nBut you were on something\nIt was one drink after another"
+    "artist": "Maisie Peters",
+    "track": "Want You Back",
+    "album": "The Good Witch",
+    "chunk": "But baby, when you touch her I bet she doesn't flinch\nShe'll have you every summer\nWhen I only had you half of the spring\nYou left like an assassin, maybe that's for the best\n'Cause if you told me what would happen"
   },
   "tracks": {
     "short_term": [
@@ -39,11 +39,6 @@
         "image": "https://i.scdn.co/image/ab67616d00001e0299bc33b47a0a67fd50783055"
       },
       {
-        "track": "Happier Times Ahead.",
-        "artist": "RAYE",
-        "image": "https://i.scdn.co/image/ab67616d00001e0297c0928704e5a2bd8d4c5b90"
-      },
-      {
         "track": "Deny Deny Deny",
         "artist": "Noah Kahan",
         "image": "https://i.scdn.co/image/ab67616d00001e02d879855b819250d3d00a1a38"
@@ -57,6 +52,11 @@
         "track": "Le Boy",
         "artist": "Troye Sivan",
         "image": "https://i.scdn.co/image/ab67616d00001e024dae177fcfce289edd39bed2"
+      },
+      {
+        "track": "El Relámpago",
+        "artist": "Amaia",
+        "image": "https://i.scdn.co/image/ab67616d00001e02e0ce3159a45f8fdf4b121f27"
       }
     ],
     "medium_term": [
@@ -172,14 +172,14 @@
         "image": "https://i.scdn.co/image/ab6761610000517412184bdd29403de54cb9d9c7"
       },
       {
-        "name": "RAYE",
-        "genres": [],
-        "image": "https://i.scdn.co/image/ab67616100005174d9b6eb671700503c0e6205a9"
-      },
-      {
         "name": "Gracie Abrams",
         "genres": [],
         "image": "https://i.scdn.co/image/ab67616100005174e1800836d95b63c49e60ea3b"
+      },
+      {
+        "name": "RAYE",
+        "genres": [],
+        "image": "https://i.scdn.co/image/ab67616100005174d9b6eb671700503c0e6205a9"
       },
       {
         "name": "Noah Kahan",
@@ -209,14 +209,14 @@
         "image": "https://i.scdn.co/image/ab67616100005174fe9486c9ef6d86b4f39805c8"
       },
       {
-        "name": "Lizzy McAlpine",
-        "genres": [],
-        "image": "https://i.scdn.co/image/ab676161000051743f8e736157f7fe8e34dc5f7d"
-      },
-      {
         "name": "Troye Sivan",
         "genres": [],
         "image": "https://i.scdn.co/image/ab67616100005174867f3b6ab5f4253a6e947490"
+      },
+      {
+        "name": "Lizzy McAlpine",
+        "genres": [],
+        "image": "https://i.scdn.co/image/ab676161000051743f8e736157f7fe8e34dc5f7d"
       }
     ],
     "medium_term": [
@@ -368,6 +368,12 @@
     {
       "date": "2026-12-24",
       "valence": 0.7,
+      "energy": 1.0,
+      "label": "hype ⚡"
+    },
+    {
+      "date": "2026-12-25",
+      "valence": 1.0,
       "energy": 1.0,
       "label": "hype ⚡"
     }
