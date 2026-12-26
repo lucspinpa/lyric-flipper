@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-25",
+  "generated": "2026-12-26",
   "lyric": {
-    "artist": "Maisie Peters",
-    "track": "Want You Back",
-    "album": "The Good Witch",
-    "chunk": "But baby, when you touch her I bet she doesn't flinch\nShe'll have you every summer\nWhen I only had you half of the spring\nYou left like an assassin, maybe that's for the best\n'Cause if you told me what would happen"
+    "artist": "Taylor Swift",
+    "track": "Question...?",
+    "album": "Midnights",
+    "chunk": "Got swept away in the gray\nI just may like to have a conversation\nCan I ask you a question?\nDid you ever have someone kiss you in a crowded room?\nAnd every single one of your friends was making fun of you"
   },
   "tracks": {
     "short_term": [
@@ -373,6 +373,12 @@
     },
     {
       "date": "2026-12-25",
+      "valence": 1.0,
+      "energy": 1.0,
+      "label": "hype ⚡"
+    },
+    {
+      "date": "2026-12-26",
       "valence": 1.0,
       "energy": 1.0,
       "label": "hype ⚡"
