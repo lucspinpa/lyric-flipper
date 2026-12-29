@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-28",
+  "generated": "2026-12-29",
   "lyric": {
-    "artist": "Troye Sivan",
-    "track": "Love So Big It Hurts",
-    "album": "She’s the Best",
-    "chunk": "Turn and toss cut my loss\nHey at least I tried\nAnd I can't tell you why\nI'm all fucked up get myself together\nMaybe that's alright"
+    "artist": "Noah Kahan",
+    "track": "Northern Attitude",
+    "album": "Stick Season",
+    "chunk": "Where are you? What does it mean?\nIf I get too close\nAnd I'm not how you hoped\nForgive my northern attitude\nOh, I was raised out in the cold"
   },
   "tracks": {
     "short_term": [
@@ -17,11 +17,6 @@
         "track": "Stardust",
         "artist": "Ashe",
         "image": "https://i.scdn.co/image/ab67616d00001e02efe09b635b15763133198101"
-      },
-      {
-        "track": "Free Now - Live From Vevo",
-        "artist": "Gracie Abrams",
-        "image": "https://i.scdn.co/image/ab67616d00001e02aa03e0d932f0f936f2f81f9f"
       },
       {
         "track": "Hit the Wall",
@@ -49,14 +44,19 @@
         "image": "https://i.scdn.co/image/ab67616d00001e02d352d8c5fdf332063742cca2"
       },
       {
-        "track": "Le Boy",
-        "artist": "Troye Sivan",
-        "image": "https://i.scdn.co/image/ab67616d00001e024dae177fcfce289edd39bed2"
+        "track": "Free Now - Live From Vevo",
+        "artist": "Gracie Abrams",
+        "image": "https://i.scdn.co/image/ab67616d00001e02aa03e0d932f0f936f2f81f9f"
       },
       {
-        "track": "El Relámpago",
-        "artist": "Amaia",
-        "image": "https://i.scdn.co/image/ab67616d00001e02e0ce3159a45f8fdf4b121f27"
+        "track": "The Tortured Poets Department",
+        "artist": "Taylor Swift",
+        "image": "https://i.scdn.co/image/ab67616d00001e025076e4160d018e378f488c33"
+      },
+      {
+        "track": "I Hate The Way I Look Today.",
+        "artist": "RAYE",
+        "image": "https://i.scdn.co/image/ab67616d00001e0297c0928704e5a2bd8d4c5b90"
       }
     ],
     "medium_term": [
@@ -167,11 +167,6 @@
   "artists": {
     "short_term": [
       {
-        "name": "Taylor Swift",
-        "genres": [],
-        "image": "https://i.scdn.co/image/ab6761610000517412184bdd29403de54cb9d9c7"
-      },
-      {
         "name": "Gracie Abrams",
         "genres": [],
         "image": "https://i.scdn.co/image/ab67616100005174e1800836d95b63c49e60ea3b"
@@ -182,9 +177,9 @@
         "image": "https://i.scdn.co/image/ab67616100005174d9b6eb671700503c0e6205a9"
       },
       {
-        "name": "Noah Kahan",
+        "name": "Taylor Swift",
         "genres": [],
-        "image": "https://i.scdn.co/image/ab676161000051745b141d30d14fb78458dac5ce"
+        "image": "https://i.scdn.co/image/ab6761610000517412184bdd29403de54cb9d9c7"
       },
       {
         "name": "Sabrina Carpenter",
@@ -194,14 +189,14 @@
         "image": "https://i.scdn.co/image/ab6761610000517478e45cfa4697ce3c437cb455"
       },
       {
+        "name": "Noah Kahan",
+        "genres": [],
+        "image": "https://i.scdn.co/image/ab676161000051745b141d30d14fb78458dac5ce"
+      },
+      {
         "name": "Maisie Peters",
         "genres": [],
         "image": "https://i.scdn.co/image/ab67616100005174165be07847d7744f9ee9a3bc"
-      },
-      {
-        "name": "Guitarricadelafuente",
-        "genres": [],
-        "image": "https://i.scdn.co/image/ab676161000051744a74b8b497c2bfeeebef527c"
       },
       {
         "name": "ROLE MODEL",
@@ -212,6 +207,11 @@
         "name": "Troye Sivan",
         "genres": [],
         "image": "https://i.scdn.co/image/ab67616100005174867f3b6ab5f4253a6e947490"
+      },
+      {
+        "name": "Guitarricadelafuente",
+        "genres": [],
+        "image": "https://i.scdn.co/image/ab676161000051744a74b8b497c2bfeeebef527c"
       },
       {
         "name": "Lizzy McAlpine",
@@ -342,12 +342,6 @@
   },
   "mood_history": [
     {
-      "date": "2026-12-22",
-      "valence": 0.7,
-      "energy": 1.0,
-      "label": "hype ⚡"
-    },
-    {
       "date": "2026-12-23",
       "valence": 1.0,
       "energy": 1.0,
@@ -382,6 +376,12 @@
       "valence": 1.0,
       "energy": 1.0,
       "label": "hype ⚡"
+    },
+    {
+      "date": "2026-12-29",
+      "valence": 0.4,
+      "energy": 1.0,
+      "label": "neutral 🌤️"
     }
   ]
 }
