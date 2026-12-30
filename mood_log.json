@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-12-23",
-    "valence": 1.0,
-    "energy": 1.0,
-    "label": "hype ⚡"
-  },
-  {
     "date": "2026-12-24",
     "valence": 0.7,
     "energy": 1.0,
@@ -37,6 +31,12 @@
   },
   {
     "date": "2026-12-29",
+    "valence": 0.4,
+    "energy": 1.0,
+    "label": "neutral 🌤️"
+  },
+  {
+    "date": "2026-12-30",
     "valence": 0.4,
     "energy": 1.0,
     "label": "neutral 🌤️"
