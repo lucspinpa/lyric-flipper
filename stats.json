@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-31",
+  "generated": "2027-01-01",
   "lyric": {
-    "artist": "Lizzy McAlpine",
-    "track": "I Guess",
-    "album": "Older",
-    "chunk": "Oh-oh-oh-oh-oh-oh-oh, oh-oh-oh\nOh-oh-oh-oh-oh-oh-oh, oh-oh-oh\nOh-oh-oh-oh-oh-oh-oh, oh-oh-oh\nOh-oh-oh-oh-oh-oh-oh, oh-oh-oh\nHmm-hmm"
+    "artist": "Say Now",
+    "track": "Pillow",
+    "album": "Say what you see",
+    "chunk": "Me and my pillow be talking till early in the morning\nMe and my pillow be talking, so I don't know if you're calling\nMeet you back at my house, I can keep you where you are\nOnly share my thoughts with you, I'll wrap you in my arms\nMeet you back at my house, I can—"
   },
   "tracks": {
     "short_term": [
@@ -14,14 +14,39 @@
         "image": "https://i.scdn.co/image/ab67616d00001e02b68a7b6622190ee15c0b7873"
       },
       {
+        "track": "Money man",
+        "artist": "Say Now",
+        "image": "https://i.scdn.co/image/ab67616d00001e02b13ed9a531add25f5bd0ba34"
+      },
+      {
+        "track": "Pillow",
+        "artist": "Say Now",
+        "image": "https://i.scdn.co/image/ab67616d00001e02b13ed9a531add25f5bd0ba34"
+      },
+      {
+        "track": "No pyjamas",
+        "artist": "Say Now",
+        "image": "https://i.scdn.co/image/ab67616d00001e02b13ed9a531add25f5bd0ba34"
+      },
+      {
+        "track": "Met my match",
+        "artist": "Say Now",
+        "image": "https://i.scdn.co/image/ab67616d00001e0277974b92208cc63b1cdde2ae"
+      },
+      {
+        "track": "Hot & talking",
+        "artist": "Say Now",
+        "image": "https://i.scdn.co/image/ab67616d00001e02374c61b2c7776a61535e2e98"
+      },
+      {
         "track": "bad thing (bunny hop)",
         "artist": "Ariana Grande",
         "image": "https://i.scdn.co/image/ab67616d00001e028baf677ee2d8dda6cc9fcbd7"
       },
       {
-        "track": "Money man",
+        "track": "Girl of the moment",
         "artist": "Say Now",
-        "image": "https://i.scdn.co/image/ab67616d00001e02b13ed9a531add25f5bd0ba34"
+        "image": "https://i.scdn.co/image/ab67616d00001e02a06f3b82105a3c12b926212f"
       },
       {
         "track": "Hit the Wall",
@@ -32,31 +57,6 @@
         "track": "Stardust",
         "artist": "Ashe",
         "image": "https://i.scdn.co/image/ab67616d00001e02efe09b635b15763133198101"
-      },
-      {
-        "track": "Intro: Girl Under The Grey Cloud. - Live at the Royal Albert Hall",
-        "artist": "RAYE",
-        "image": "https://i.scdn.co/image/ab67616d00001e02d352d8c5fdf332063742cca2"
-      },
-      {
-        "track": "Free Now - Live From Vevo",
-        "artist": "Gracie Abrams",
-        "image": "https://i.scdn.co/image/ab67616d00001e02aa03e0d932f0f936f2f81f9f"
-      },
-      {
-        "track": "Pillow",
-        "artist": "Say Now",
-        "image": "https://i.scdn.co/image/ab67616d00001e02b13ed9a531add25f5bd0ba34"
-      },
-      {
-        "track": "The Tortured Poets Department",
-        "artist": "Taylor Swift",
-        "image": "https://i.scdn.co/image/ab67616d00001e025076e4160d018e378f488c33"
-      },
-      {
-        "track": "No pyjamas",
-        "artist": "Say Now",
-        "image": "https://i.scdn.co/image/ab67616d00001e02b13ed9a531add25f5bd0ba34"
       }
     ],
     "medium_term": [
@@ -101,14 +101,14 @@
         "image": "https://i.scdn.co/image/ab67616d00001e024f5ddf938d46602daf217e9f"
       },
       {
+        "track": "Broken chair",
+        "artist": "Rachel Chinouriri",
+        "image": "https://i.scdn.co/image/ab67616d00001e02b68a7b6622190ee15c0b7873"
+      },
+      {
         "track": "Taste Back",
         "artist": "Harry Styles",
         "image": "https://i.scdn.co/image/ab67616d00001e0274959140f550b11049c18a38"
-      },
-      {
-        "track": "Lasso The Moon",
-        "artist": "Ashe",
-        "image": "https://i.scdn.co/image/ab67616d00001e02efe09b635b15763133198101"
       }
     ],
     "long_term": [
@@ -167,6 +167,11 @@
   "artists": {
     "short_term": [
       {
+        "name": "Say Now",
+        "genres": [],
+        "image": "https://i.scdn.co/image/ab6761610000517444c56eaaf4f80263ec02248a"
+      },
+      {
         "name": "RAYE",
         "genres": [],
         "image": "https://i.scdn.co/image/ab67616100005174d9b6eb671700503c0e6205a9"
@@ -187,11 +192,6 @@
         "name": "Noah Kahan",
         "genres": [],
         "image": "https://i.scdn.co/image/ab676161000051745b141d30d14fb78458dac5ce"
-      },
-      {
-        "name": "Say Now",
-        "genres": [],
-        "image": "https://i.scdn.co/image/ab6761610000517444c56eaaf4f80263ec02248a"
       },
       {
         "name": "Gracie Abrams",
@@ -342,12 +342,6 @@
   },
   "mood_history": [
     {
-      "date": "2026-12-25",
-      "valence": 1.0,
-      "energy": 1.0,
-      "label": "hype ⚡"
-    },
-    {
       "date": "2026-12-26",
       "valence": 1.0,
       "energy": 1.0,
@@ -379,6 +373,12 @@
     },
     {
       "date": "2026-12-31",
+      "valence": 0.7,
+      "energy": 1.0,
+      "label": "hype ⚡"
+    },
+    {
+      "date": "2027-01-01",
       "valence": 0.7,
       "energy": 1.0,
       "label": "hype ⚡"
