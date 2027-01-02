@@ -1,10 +1,10 @@
 {
-  "generated": "2027-01-01",
+  "generated": "2027-01-02",
   "lyric": {
-    "artist": "Say Now",
-    "track": "Pillow",
-    "album": "Say what you see",
-    "chunk": "Me and my pillow be talking till early in the morning\nMe and my pillow be talking, so I don't know if you're calling\nMeet you back at my house, I can keep you where you are\nOnly share my thoughts with you, I'll wrap you in my arms\nMeet you back at my house, I can—"
+    "artist": "Noah Kahan",
+    "track": "Northern Attitude",
+    "album": "Stick Season",
+    "chunk": "You build a boat, you build a life\nYou lose your kids, you lose your wife\nYou settle down, you're feeling lost\nYou're getting stoned, then kicking rocks\nIf I get too close"
   },
   "tracks": {
     "short_term": [
@@ -34,6 +34,11 @@
         "image": "https://i.scdn.co/image/ab67616d00001e0277974b92208cc63b1cdde2ae"
       },
       {
+        "track": "Girl of the moment",
+        "artist": "Say Now",
+        "image": "https://i.scdn.co/image/ab67616d00001e02a06f3b82105a3c12b926212f"
+      },
+      {
         "track": "Hot & talking",
         "artist": "Say Now",
         "image": "https://i.scdn.co/image/ab67616d00001e02374c61b2c7776a61535e2e98"
@@ -44,19 +49,14 @@
         "image": "https://i.scdn.co/image/ab67616d00001e028baf677ee2d8dda6cc9fcbd7"
       },
       {
-        "track": "Girl of the moment",
-        "artist": "Say Now",
-        "image": "https://i.scdn.co/image/ab67616d00001e02a06f3b82105a3c12b926212f"
-      },
-      {
-        "track": "Hit the Wall",
-        "artist": "Gracie Abrams",
-        "image": "https://i.scdn.co/image/ab67616d00001e0299bc33b47a0a67fd50783055"
-      },
-      {
         "track": "Stardust",
         "artist": "Ashe",
         "image": "https://i.scdn.co/image/ab67616d00001e02efe09b635b15763133198101"
+      },
+      {
+        "track": "Intro: Girl Under The Grey Cloud. - Live at the Royal Albert Hall",
+        "artist": "RAYE",
+        "image": "https://i.scdn.co/image/ab67616d00001e02d352d8c5fdf332063742cca2"
       }
     ],
     "medium_term": [
@@ -199,11 +199,6 @@
         "image": "https://i.scdn.co/image/ab67616100005174e1800836d95b63c49e60ea3b"
       },
       {
-        "name": "ROLE MODEL",
-        "genres": [],
-        "image": "https://i.scdn.co/image/ab67616100005174fe9486c9ef6d86b4f39805c8"
-      },
-      {
         "name": "Troye Sivan",
         "genres": [],
         "image": "https://i.scdn.co/image/ab67616100005174867f3b6ab5f4253a6e947490"
@@ -217,6 +212,14 @@
         "name": "Maisie Peters",
         "genres": [],
         "image": "https://i.scdn.co/image/ab67616100005174165be07847d7744f9ee9a3bc"
+      },
+      {
+        "name": "Charli xcx",
+        "genres": [
+          "hyperpop",
+          "art pop"
+        ],
+        "image": "https://i.scdn.co/image/ab676161000051746fa76436a2bba83b9f1d6fd1"
       }
     ],
     "medium_term": [
@@ -232,7 +235,9 @@
       },
       {
         "name": "ROLE MODEL",
-        "genres": [],
+        "genres": [
+          "bedroom pop"
+        ],
         "image": "https://i.scdn.co/image/ab67616100005174fe9486c9ef6d86b4f39805c8"
       },
       {
@@ -342,12 +347,6 @@
   },
   "mood_history": [
     {
-      "date": "2026-12-26",
-      "valence": 1.0,
-      "energy": 1.0,
-      "label": "hype ⚡"
-    },
-    {
       "date": "2026-12-27",
       "valence": 0.7,
       "energy": 1.0,
@@ -382,6 +381,12 @@
       "valence": 0.7,
       "energy": 1.0,
       "label": "hype ⚡"
+    },
+    {
+      "date": "2027-01-02",
+      "valence": 0.4,
+      "energy": 1.0,
+      "label": "neutral 🌤️"
     }
   ]
 }
